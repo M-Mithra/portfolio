@@ -137,7 +137,7 @@ addEventListener('pageshow', (e) => { if (e.persisted) ready(); });
 addEventListener('pagehide', () => { store.set('y2', scrollY); history.scrollRestoration = 'manual'; });
 if (sw) { sw.register('sw.js').then(() => sw.ready).then(() => store.set('sw', 1)).catch(() => {}); }
 if (first) opening(); else enter(true);
-(window.startScene ? startScene($('stage'), { calm: still.matches, dots: new URLSearchParams(location.search).get('photo') === 'dots' }) : Promise.reject()).then((f) => {
+(window.startScene ? startScene($('stage'), { calm: still.matches, dots: new URLSearchParams(location.search).get('photo') !== 'solid' }) : Promise.reject()).then((f) => {
   film = f; film.onframe = (x, y) => { wire(x, y); hint(); }; film.ongate = ongate; film.onstep = onstep; current = ''; if ($('opening').hidden) film.enter(true); else film.leave(); pick(); window.film = film;
 }).catch(() => { document.body.classList.add('flat'); if (!$('opening').hidden) enter(true); });
 }
