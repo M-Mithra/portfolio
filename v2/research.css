@@ -77,7 +77,7 @@ figure{margin:0}.watch canvas{display:block;width:100%;height:clamp(300px,52vh,4
 @media(max-width:700px){.cost .race{grid-column:1/-1}.cost>:nth-child(2){order:3;margin-bottom:12px}.cost>:nth-child(5){order:6}.cost .dots.gold{min-height:0}.d-say{min-height:54px}}
 
 /* The 3D world: one fixed picture behind the whole page, scenes that fill the screen, and reading panels between them */
-#world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}.flat #world,.flat #wtags{display:none}
+#world{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:-1;display:block}.flat #world,.flat #wtags{display:none}
 #wtags{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}#wtags div{position:absolute;left:0;top:0;opacity:0;font-size:15px;font-weight:500;color:#dfe9fb;white-space:nowrap;text-shadow:0 0 10px #04060b,0 0 4px #04060b;transition:opacity .35s}#wtags .g{color:var(--gold)}#wtags .w{color:#fff}
 .research{background:none}.research.flat{background:radial-gradient(90% 700px at 75% 0,#10203c,#04060b00),var(--bg)}.research main{max-width:none}.research .row{max-width:1400px;margin-inline:auto;position:relative;z-index:1;padding-top:14vh;padding-bottom:14vh}.research .row .panel{background:#070c16eb}.research .row+.row{padding-top:0}
 .sc,.open{position:relative;z-index:1;scroll-margin-top:0}.sc{height:calc(100svh + var(--n,1)*78svh)}.open{height:130vh}.sc .hold,.open .hold{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:78px max(16px,5vw) 40px;touch-action:pan-y}.sc .hold{cursor:grab}.sc .hold:active{cursor:grabbing}.R .hold{justify-content:flex-end}
@@ -118,10 +118,20 @@ figure{margin:0}.watch canvas{display:block;width:100%;height:clamp(300px,52vh,4
 .top nav,.top .pill,.pause{transition:opacity .9s .5s,background .25s,color .25s}
 #film{position:fixed;inset:0;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none}#film[hidden]{display:none}#film.f-out{opacity:0;transition:opacity .5s;pointer-events:none}
 .f-say{position:absolute;left:16px;right:16px;top:clamp(92px,15vh,150px);text-align:center;pointer-events:none;text-shadow:0 0 24px #04060b,0 0 8px #04060b}.f-say p{margin:0}#f-big{font-size:clamp(28px,3.9vw,58px);line-height:1.08;font-weight:600;letter-spacing:-.03em;text-wrap:balance;min-height:1.1em}#f-small{margin-top:14px;font-size:clamp(17px,1.5vw,22px);line-height:1.4;color:#d5dff0;text-wrap:balance;min-height:1.4em}
-#f-picks button{position:absolute;top:34%;bottom:0;border:0;padding:0;background:none;color:#cfe0ff;font:500 16px/1.2 var(--sans);opacity:0;transition:opacity .5s;cursor:pointer}#f-picks span{position:absolute;left:0;right:0;top:calc(var(--y) - 34vh);padding:10px 0;text-align:center;text-shadow:0 0 10px #04060b;transition:color .2s}
+#f-picks button{position:absolute;top:34vh;bottom:0;border:0;padding:0;background:none;color:#cfe0ff;font:500 16px/1.2 var(--sans);opacity:0;transition:opacity .5s;cursor:pointer}#f-picks span{position:absolute;left:0;right:0;top:calc(var(--y) - 34vh);padding:10px 0;text-align:center;text-shadow:0 0 10px #04060b;transition:color .2s}
 .f-ask #f-picks button{opacity:1}#f-picks button:hover span,#f-picks button:focus-visible span{color:#fff;text-decoration:underline;text-underline-offset:6px}#f-picks button:focus-visible{outline:0}#f-picks .f-mine{opacity:1}#f-picks .f-mine span{color:var(--gold)}
 #f-t{position:absolute;left:0;right:0;bottom:clamp(20px,5vh,46px);margin:0;text-align:center;font-size:clamp(20px,1.7vw,25px);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);pointer-events:none}
 .slowly .open .say{transition:opacity 1.3s .7s,transform 1.6s .7s cubic-bezier(.16,1,.3,1)}.slowly .open .cap{transition:opacity 1.2s 1.6s}
 @media(max-width:820px){#f-picks button{font-size:13px}.f-say{top:92px}}
 
 #wtags{transition:opacity .35s}#wtags.late{opacity:0}
+
+
+/* Phones: less space around the words, so the picture above them has room. --words is where they start (set in research-world.js), and the picture ends there */
+@media(max-width:820px){.sc .hold,.open .hold{padding:66px 16px 34px}#play .hold{padding-bottom:34px}.sc .hold::before,.open .hold::before,.R .hold::before{background:linear-gradient(#04060b00 calc(var(--words,40%) - 34px),#04060be0 calc(var(--words,40%) + 4px),#04060bf7 calc(var(--words,40%) + 60px))}
+.cap,.R .cap{top:64px}.cap b{font-size:18px;text-wrap:balance}.cap span{display:block;font-size:14px;line-height:1.35;text-wrap:balance}.cue{bottom:4px;font-size:13px;line-height:1.2}.cue::after{width:7px;height:7px;margin-top:0}
+.sc h2{font-size:23px;margin-bottom:2px}.sc h3{font-size:17px}.sc .say p,.pfs .stack>div{font-size:15px;line-height:1.45;margin-top:6px}.sc .say p.quiet{font-size:13px;margin-top:8px}.sc .say p.when{font-size:14px}.stack{margin-top:4px}.sc .guide{margin:8px 0 4px;gap:8px}.sc .guide button{font-size:13px;line-height:1.2;min-height:38px;padding-top:7px;align-items:flex-start;vertical-align:top}
+.sc .blame{font-size:12px;gap:2px 8px;margin-top:6px}.sc .blame li::before{width:10px;height:10px;margin-right:4px}#fixed .guide{margin:8px 0 2px}#fixed .guide button{min-height:28px}
+.open h1{font-size:33px}.open .tag{margin:12px 0 8px;font-size:16px;line-height:1.42}.open .facts{margin:0 0 14px;font-size:14px;line-height:1.42}.open .buttons{gap:8px;flex-wrap:nowrap}.open .buttons a{padding-inline:14px;font-size:14px;white-space:nowrap}}
+/* The smallest phones */
+@media(max-width:380px){.sc h2{font-size:21px}.sc h3{font-size:16px}.sc .say p,.pfs .stack>div{font-size:14px;line-height:1.38;margin-top:5px}.sc .say p.quiet{font-size:12px;margin-top:5px}.pfs .stack math[display=block]{font-size:1.02em;margin-top:6px}.cap b{font-size:16.5px}.cap span{font-size:13px}.sc .hold{padding-bottom:26px}.sc .guide{margin:6px 0 2px}.sc .guide button{font-size:12px;min-height:34px}.sc .zone b{font-size:26px}.sc .zone{margin:6px 0 4px}.sc .blame{font-size:11px;gap:2px 7px}.sc .cost2 .n{font-size:32px}}
