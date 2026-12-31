@@ -130,7 +130,7 @@ const SHELVES = [
       points: ['Compares several detection methods against the best result possible in theory.',
         'Proves why the stopping line should fall like 1/n. The original paper had chosen that from simulations, without a reason.',
         'Every figure can be rebuilt from scripts. All 48 automated tests that can run on a laptop pass, and 1 is skipped (29 Dec 2026).'],
-      links: [['See my research page', 'research.html'], ['See the code', GH + 'Asymptotic-Analysis-of-Anomaly-Detection']] },
+      links: [['See my research page', 'research'], ['See the code', GH + 'Asymptotic-Analysis-of-Anomaly-Detection']] },
     { id: 'anomaly', lab: true, big: '40% faster', tone: 'mint', wide: true, name: 'Anomaly detection', sub: 'Project intern, IIT Kharagpur, May to Jul 2025',
       about: 'Watches streams of data and spots the one that stops behaving normally, without assuming how the data is distributed.',
       points: ['More than 96% accuracy, with 5,000 simulated trials for each setting.', 'About 40% fewer samples to reach 95% accuracy than with a slower-shrinking threshold (normally distributed data).', 'Includes a simulator for generating the data streams and analysing stopping times.'],

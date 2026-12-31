@@ -16,7 +16,7 @@ const place = () => { const h = $('title'), b = h.parentElement.getBoundingClien
 place(); addEventListener('resize', place); document.fonts.ready.then(place);
 
 const card = (id) => { const c = cards[id]; return `<button class="card" data-card="${id}" aria-haspopup="dialog"><span class="big">${esc(c.big)}</span><span class="name">${esc(c.name)}</span><span class="sub">${esc(c.sub)}</span></button>`; };
-const L = [[`mailto:${CONTACT.email}`, 'Email me', 'white'], [CONTACT.linkedin, 'LinkedIn', 'glass'], [CONTACT.github, 'GitHub', 'glass'], ['research.html', 'My research', 'glass']];
+const L = [[`mailto:${CONTACT.email}`, 'Email me', 'white'], [CONTACT.linkedin, 'LinkedIn', 'glass'], [CONTACT.github, 'GitHub', 'glass'], ['research', 'My research', 'glass']];
 $('links').innerHTML = L.map(([u, t, k]) => `<a class="${k}" href="${u}">${t}</a>`).join('');
 $('mail').textContent = `${CONTACT.email} · ${CONTACT.place}`;
 
