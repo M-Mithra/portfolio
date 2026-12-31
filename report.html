@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample evaluation report: Personal Finance Agent</title>
+<meta name="description" content="A sample AI agent evaluation report by M. A. Rama Murthy: 1,020 test questions, the causes of failure, and what to fix first.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<style>
+:root{--ink:#16202f;--soft:#526075;--line:#d9dfe8;--good:#1f8a5f;--bad:#c9341a;--none:#6c7a90}
+*{box-sizing:border-box}body{margin:0;background:#e9edf3;color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:820px;margin:0 auto;padding:18px 20px}.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;font:inherit;font-weight:600;color:var(--ink)}.bar button{padding:0 20px;border:1px solid var(--ink);border-radius:99px;background:none;cursor:pointer}.bar button:hover{background:var(--ink);color:#fff}
+main{max-width:820px;margin:0 auto 40px;padding:clamp(24px,6vw,64px);background:#fff;border-radius:14px}
+h1{font-size:clamp(28px,4.4vw,38px);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}h2{font-size:21px;letter-spacing:-.015em;line-height:1.3;margin:38px 0 10px}p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}thead th{color:var(--soft);font-weight:500;font-size:14px}tbody th{font-weight:600}.num td,.num thead th:not(:first-child){text-align:right}.scroll{overflow-x:auto}
+.split{display:flex;gap:2px;height:22px;min-width:180px}.split i{display:block;border-radius:2px}.g{background:var(--good)}.n{background:repeating-linear-gradient(135deg,#aab4c4 0 3px,#d5dbe5 3px 6px)}.b{background:var(--bad)}.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--soft)}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+ul,ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px;max-width:66ch}q{font-style:italic}
+@media(max-width:600px){.fix,.fix tbody,.fix tr,.fix td,.fix th{display:block}.fix thead{display:none}.fix th,.fix td{border:0;padding:2px 0}.fix td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}.fix tr{border-bottom:1px solid var(--line);padding:12px 0}main{border-radius:0}}
+@media print{body{background:#fff;font-size:10.5pt}.bar{display:none}main{max-width:none;margin:0;padding:0}h2{margin-top:20px;break-after:avoid}tr,.keep{break-inside:avoid}i{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{margin:16mm}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./#case">Back to the portfolio</a><button onclick="print()">Print or save as PDF</button></div>
+<main>
+<h1>Evaluation report: Personal Finance Agent</h1>
+<p class="soft">Sample report on my own project. M. A. Rama Murthy, tested 28 December 2026.</p>
+
+<h2>Summary</h2>
+<p><b>The agent's sums were right, but it often answered a different question from the one asked.</b> Out of 1,020 test questions, 290 answers were wrong, and the agent had marked every one of them “verified”.</p>
+<p>After the fixes, 18 answers are wrong (1.8%) and 82.6% are correct. The rest get no answer, which is unhelpful but misleads nobody. The next job is to understand more ways of asking the same thing.</p>
+
+<h2>What was tested</h2>
+<p>The agent answers questions about a person's spending from their bank data. I tested the mode that runs without an AI model, because it is the default.</p>
+<ul>
+<li>60 made-up households, each with four months of transactions and one month with no data.</li>
+<li>17 kinds of question for each household. Some can't be answered, such as a month that doesn't exist.</li>
+<li>The right answers were added up separately, without using any of the agent's own code.</li>
+<li>Every version was given the same questions, and none of the fixes were made by looking at them.</li>
+</ul>
+
+<h2>Results</h2>
+<div class="scroll keep"><table class="num"><thead><tr><th>Version</th><th style="text-align:left">Share of 1,020 questions</th><th>Correct</th><th>No answer</th><th>Wrong</th></tr></thead><tbody>
+<tr><th>Before the fixes</th><td><div class="split"><i class="g" style="flex:18.5"></i><i class="n" style="flex:53"></i><i class="b" style="flex:28.4"></i></div></td><td>18.5%</td><td>53.0%</td><td>28.4%</td></tr>
+<tr><th>After four fixes</th><td><div class="split"><i class="g" style="flex:40.7"></i><i class="n" style="flex:53"></i><i class="b" style="flex:6.3"></i></div></td><td>40.7%</td><td>53.0%</td><td>6.3%</td></tr>
+<tr><th>Final version</th><td><div class="split"><i class="g" style="flex:82.6"></i><i class="n" style="flex:15.6"></i><i class="b" style="flex:1.8"></i></div></td><td>82.6%</td><td>15.6%</td><td>1.8%</td></tr>
+</tbody></table></div>
+<p class="key"><span><i class="g"></i>Correct</span><span><i class="n"></i>No answer: it declined or asked back</span><span><i class="b"></i>Wrong</span></p>
+<p>I count “no answer” apart from “wrong”. For a money tool, a confident wrong answer does the most harm.</p>
+
+<h2>Why it failed</h2>
+<table class="fix"><thead><tr><th>Cause</th><th>Wrong before</th><th>Wrong now</th><th>Example</th><th>Fix</th></tr></thead><tbody>
+<tr><th>Wrong length of list</th><td data-l="Wrong before">129</td><td data-l="Wrong now">18</td><td>Asked for the single largest purchase, it listed five.</td><td>Show the number asked for, or list everything.</td></tr>
+<tr><th>Answered a smaller question</th><td data-l="Wrong before">104</td><td data-l="Wrong now">0</td><td>Asked for June to August, it gave June: 3,173.03 instead of 15,176.68.</td><td>Use every part of the question. Ask back when a word can't be placed.</td></tr>
+<tr><th>Accepted an impossible number</th><td data-l="Wrong before">31</td><td data-l="Wrong now">0</td><td>Asked for the “-3 largest” purchases, it listed five.</td><td>Say the number isn't valid and ask again.</td></tr>
+<tr><th>Treated missing data as zero</th><td data-l="Wrong before">26</td><td data-l="Wrong now">0</td><td>With no data for October, it called spending of 0.00 a decrease, with only a note that data might be missing.</td><td>Say there is no data, and ask for the statement.</td></tr>
+</tbody></table>
+
+<h2>What to fix next</h2>
+<ol>
+<li><b>The last 18 wrong answers.</b> They all have one form: <q>Which 3 expenses were the biggest in May?</q> gets five items instead of three.</li>
+<li><b>Monthly totals.</b> 46 of the 60 got no answer, because the agent doesn't recognise wordings such as <q>Total damage for June?</q></li>
+<li><b>“Why” questions.</b> 37 of the 60 still get no answer.</li>
+<li><b>Real questions.</b> Collect questions from real users and add them to the test.</li>
+</ol>
+
+<h2>A smaller check with an AI model</h2>
+<p>I also asked a small AI model (Qwen3 1.7B) four questions about one bank statement, several times each. On its own it got 6 of 11 right. Inside the agent, where code does the maths, it got 12 of 12. That is too few runs for a score, but it shows where the risk is.</p>
+
+<h2>What this test doesn't show</h2>
+<ul>
+<li>I built the agent, so this isn't an independent review.</li>
+<li>The households are made up, and the questions came from templates.</li>
+<li>I used Claude, an AI assistant, to help write the questions, the marking code and the fixes.</li>
+</ul>
+<p>The test can be run again with one command after every change. The code and the questions are on <a href="https://github.com/M-Mithra/personal-finance-agent">GitHub</a>.</p>
+</main>
+</body>
+</html>

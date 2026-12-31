@@ -1,0 +1,35 @@
+// The opening. One real heartbeat is drawn, then five streams of them arrive, one new beat each at every step, and one stream is not like the others.
+// The visitor clicks it when they feel sure, while the same test as on the page looks at the same beats. Then the page opens on its question.
+// Whether it plays is decided at the top of research.html. The picture is the landscape of the home scene, seen from the front (film() in scene/research-scene.js).
+{
+  const root = document.documentElement, box = $('film'), big = $('f-big'), small = $('f-small'), count = $('f-t'), picks = $('f-picks'), put = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
+  const ODD4 = 3, PACE = .72, beats = (n) => `${n} ${n === 1 ? 'beat' : 'beats'}`; let run = null, sent = false, stage = '', clock = 0, flow = 0, mine = null, before = 0, wheel = 0, over = -1;
+  // A run of the real test in which it is right within 9 to 15 beats
+  const deal5 = () => { let T; for (let q = 0; q < 3000; q++) { T = streams(ODD4, .8); while (T.found < 0 && T.n < 16) T.step(); if (T.found === ODD4 && T.n > 8 && T.n < 16) break; } const end = T.n; while (T.n < 40) T.step(); return { end, rows: Array.from({ length: 40 }, (_, n) => rows5(T, n)) }; };
+  const say = (a, b = '') => { [[big, a], [small, b]].forEach(([el, text], i) => { if (el.textContent === text) return; el.getAnimations().forEach((q) => q.cancel()); el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: el.textContent ? 200 : 0, fill: 'forwards' }).finished.then((q) => { q.cancel(); el.textContent = text; el.animate([{ opacity: 0, transform: 'translateY(14px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 700, delay: i * 180, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); }).catch(() => {}); }); $('f-live').textContent = `${a} ${b}`; };
+  const next = (s) => { stage = s; clock = 0; }, point = (l) => { over = l; };
+  picks.innerHTML = [1, 2, 3, 4, 5].map((n) => `<button type="button"><span>Stream ${n}</span></button>`).join(''); const b = [...picks.children];
+  b.forEach((x, l) => { x.onclick = () => { if (stage !== 'look') return; mine = { l, n: Math.max(1, Math.floor(flow)) }; x.classList.add('f-mine'); picks.inert = true; box.classList.remove('f-ask'); say(`You chose stream ${l + 1} after ${beats(mine.n)}.`, 'The test needs a little longer.'); next('rush'); }; x.onpointerenter = (e) => { if (e.pointerType === 'mouse') point(l); }; x.onpointerleave = () => point(-1); x.onfocus = () => { if (x.matches(':focus-visible')) point(l); }; x.onblur = () => point(-1); });
+
+  const leave = (fast) => { if (!stage) return; stage = ''; box.classList.add('f-out'); setTimeout(() => { if (!stage) box.hidden = true; }, fast ? 0 : 600); root.classList.toggle('slowly', !fast); root.classList.remove('film'); $('page').inert = false; $('contact').inert = false; history.scrollRestoration = 'auto'; put('seenR2', 1); world.film(null); world.go('home', 1); if (box.contains(document.activeElement)) document.activeElement.blur(); };
+  const tell = () => { const end = run.end; world.go('film2', 0); world.ripple(ODD4); next('told'); box.classList.remove('f-ask'); b.forEach((q, l) => q.classList.toggle('f-mine', l === ODD4));
+    if (!mine) say(`It was stream ${ODD4 + 1}.`, `The test was sure after ${beats(end)}, and nobody told it what a normal beat looks like.`);
+    else if (mine.l === ODD4) say(`You were right after ${beats(mine.n)}.`, `The test waited for ${end}, to be sure it wasn’t luck.`);
+    else say(`It was stream ${ODD4 + 1}.`, `You decided after ${beats(mine.n)}. The test waited for ${end}, and found it.`); };
+  const tick = (ms) => {
+    if (!stage) return; requestAnimationFrame(tick); const dt = Math.min(.05, (ms - before) / 1000 || 0); before = ms; clock += dt; const o = { pick: over };
+    if (stage === 'draw') { o.pen = ease(clock / 2.4); o.others = 0; if (clock > 2.9) { next('burst'); world.film({ pen: 2, others: 1 }); world.go('film0', 0, { shape: 'one', thin: 1 }); } }
+    else if (stage === 'burst') { o.pen = 2; o.others = clock < .75 ? 0 : 1; o.line = 1 - ease(clock / .7); if (clock > .75 && !sent) { sent = true; world.go('film1', 0); say('Now five streams of them. One is different.'); } if (clock > 2.1) { next('back'); } }
+    else if (stage === 'back') { o.pen = 2; o.others = 1; o.line = ease(clock / 1.1); if (clock > 1) flow += dt / PACE; if (clock > 2.1) { say('Which one is different?', `${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} it as soon as you feel sure. The test is looking too.`); picks.inert = false; box.classList.add('f-ask'); next('look'); } }
+    else if (stage === 'look' || stage === 'rush') { o.others = o.line = 1; const last = run.end + .55; flow = Math.min(last, flow + dt / (stage === 'rush' && clock > 1.1 ? .13 : PACE)); if (flow >= last && (stage === 'look' || clock > 1.6)) tell(); }
+    else if (stage === 'told') { o.pick = clock > .1 ? ODD4 : -1; if (clock > 4.4) return leave(false); }
+    o.flow = flow; world.film(o); const n = Math.floor(flow), text = stage === 'draw' || (stage === 'burst' && !sent) || n < 1 ? '' : `t = ${n}`; if (count.textContent !== text) count.textContent = text;
+    const { x, y } = world.edges(); b.forEach((q, l) => { q.style.left = x[l] + 'px'; q.style.width = x[l + 1] - x[l] + 'px'; }); picks.style.setProperty('--y', y + 'px');
+  };
+  const play = () => { if (document.body.classList.contains('flat')) return root.classList.remove('film'); scrollTo({ top: 0, behavior: 'instant' }); run = deal5(); world.deal(run.rows); flow = 1.5; mine = null; over = -1; wheel = 0; sent = false; b.forEach((q) => q.classList.remove('f-mine')); picks.inert = true; big.textContent = small.textContent = ''; box.className = ''; box.hidden = false; root.classList.remove('slowly'); root.classList.add('film'); $('page').inert = true; $('contact').inert = true; world.film({ flow, pen: 0, others: 0, line: 1, pick: -1, cut: true }); world.go('film0', 0); next('draw'); before = performance.now(); say('This is one heartbeat.'); requestAnimationFrame(tick); };
+
+  $('f-skip').onclick = () => leave(true); addEventListener('keydown', (e) => { if (stage && ['Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) { e.preventDefault(); leave(true); } });
+  addEventListener('wheel', (e) => { if (stage && (wheel += Math.max(0, e.deltaY)) > 160) leave(true); }, { passive: true }); { let y = 0; box.addEventListener('touchstart', (e) => { y = e.touches[0].clientY; }, { passive: true }); box.addEventListener('touchmove', (e) => { if (stage && y - e.touches[0].clientY > 70) leave(true); }, { passive: true }); } // someone who scrolls wants to read
+  $('again').hidden = calm || document.body.classList.contains('flat'); $('again').onclick = play; addEventListener('pagehide', () => put('yR2', scrollY)); if (navigator.serviceWorker) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => put('sw', 1)).catch(() => {});
+  window.openingReady = true; if (OPENING) { if (root.classList.contains('film')) play(); } else put('seenR2', 1);
+}

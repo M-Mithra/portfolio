@@ -1,0 +1,4 @@
+/* Second version of the main page. It loads after style.css and only holds what is different. */
+.after{background:none;padding-top:0}
+.pass{height:130vh;pointer-events:none}
+@media(max-width:600px){.pass{height:110vh}}

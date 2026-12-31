@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M. A. Rama Murthy, AI agent engineer</title>
+<meta name="description" content="I build AI agents, and prove they work. Agent design, tools, evaluation and test suites by M. A. Rama Murthy.">
+<meta name="theme-color" content="#04060b">
+<!-- Link preview for LinkedIn, WhatsApp and others. These need the full web address: change it in the two lines below if the site goes somewhere else. -->
+<meta property="og:url" content="https://m-mithra.github.io/portfolio/">
+<meta property="og:image" content="https://m-mithra.github.io/portfolio/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M. A. Rama Murthy, AI agent engineer. I build AI agents, and prove they work.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rama Murthy: I build AI agents, and prove they work">
+<meta property="og:description" content="My finance agent passed all of its own tests, but got 290 of 1,020 new questions wrong. See what failed and how I fixed it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304060b'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%23cfe0ff'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%23ff4a2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v2/home.css">
+</head>
+<body class="before">
+<canvas id="stage" aria-hidden="true"></canvas>
+<svg id="wire" aria-hidden="true"><polyline id="wire-line"/><circle id="wire-dot" r="3.5"/></svg>
+<div id="cursor" aria-hidden="true"></div>
+
+<div id="opening" hidden>
+  <button id="hold"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="hold-ring" cx="60" cy="60" r="54" pathLength="1"/></svg><span id="hold-text">Hold to enter</span></button>
+  <button class="skip-open" id="skip">Skip</button>
+</div>
+
+<div id="site">
+<header class="top">
+  <a class="logo" href="#home">M. A. Rama Murthy</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#case" data-case-link>Case study</a><a href="#lab">Try it</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#services">Services</a></nav>
+  <a class="pill" href="#contact">Contact me</a>
+</header>
+<div id="index" role="group" aria-label="Projects"></div>
+<main>
+<section class="hero" id="home" data-scene="portrait">
+  <div class="name"><h1 id="title" aria-label="Rama Murthy"></h1></div>
+  <div class="hero-rest"><p class="tag">I build AI agents, and prove they work.</p><p class="facts">AI agent engineer in Gurugram, India. I design the agent, the tools it uses and the tests it has to pass. I also build backend software for finance at BlackRock.</p>
+    <div class="buttons"><a class="white" href="#case" data-case-link>See the case study</a><a class="glass" href="#projects">See the projects</a></div></div>
+</section>
+<div id="projects"></div>
+<div class="after">
+<div class="pass" data-scene="answers" aria-hidden="true"></div>
+<section class="row" id="case" data-scene="answers" data-dim="1" data-case="finance"><h2>Case study: an agent I built and tested</h2><p class="intro">My finance agent passed all of its own tests, but on 1,020 new questions, that version got 290 wrong. After my fixes, it gets 18 wrong, and none of the fixes came from those questions.</p>
+<div class="panel art" id="art-run" data-part="5"><h3>First, I built the agent</h3>
+  <p class="ask">“Why did my spending change from August to September?”</p>
+  <ol class="run"><li><button><b>Compare the months</b><span>Planned</span></button></li><li><button><b>August by category</b><span>Added by the agent</span></button></li><li><button><b>August by shop</b><span>Added by the agent</span></button></li><li><button><b>September by category</b><span>Added by the agent</span></button></li><li><button><b>September by shop</b><span>Added by the agent</span></button></li></ol>
+  <div id="split"></div>
+  <ul class="facts-row"><li>My own agent loop, no framework</li><li>This run used no AI model</li><li>15 tools other agents can use, over MCP</li></ul></div>
+<div class="panel art" id="art-order"><h3>Code answers first. The AI comes second.</h3>
+  <p class="ask">“How much did I spend at FreshMart in August?”</p>
+  <div id="order"></div>
+  <p>If they disagree about an amount, the code wins. This check covers amounts, not explanations.</p>
+  <details><summary>How I tested this</summary><p class="quiet">The AI's answer is a real recording of Qwen3 1.7B, a small model, working without my agent. It got this question right once and wrong once. I then put the wrong reply through the agent, which blocked it and sent the code's answer. A right amount with a wrong explanation can still get through.</p></details></div>
+<div class="panel art" id="art-months"><h3>The numbers were right. The answers were wrong.</h3>
+  <p class="ask">“Between 2025-06 and 2025-08, what did I spend in total?”</p>
+  <div class="then" id="months"></div>
+  <div class="stat"><b>290 of 290</b><p>wrong answers were marked “verified”. The agent checked its maths, but not whether it had answered the question.</p></div></div>
+<div class="panel"><h3>1,020 questions, before and after</h3><p>Each mark is one question. Point at it, or tap it, to read the reply.</p>
+  <div class="tabs" id="k-tabs" role="group" aria-label="Version of the agent"></div>
+  <div id="k-share" aria-hidden="true"><i class="good"></i><i class="none"></i><i class="bad"></i></div>
+  <ul class="legend" id="k-legend" aria-live="polite"></ul>
+  <canvas id="k-grid" tabindex="0" role="application" aria-label="Grid of 1,020 test questions. Use the arrow keys to move between questions." aria-describedby="k-read"></canvas>
+  <div id="k-read" aria-live="polite"></div>
+  <details><summary>See the results as a table</summary><div class="scroll"><table id="k-table"></table></div></details></div>
+<div class="panel art" id="art-causes"><h3>What went wrong, and what fixed it</h3><ol id="k-causes"></ol>
+  <p><b>Still open:</b> 18 wrong answers, all about how many purchases to list, and 159 questions it doesn't answer.</p></div>
+<div class="panel art" id="art-get"><h3>What you would get</h3>
+  <ol id="get"></ol>
+  <div class="buttons"><a class="white" href="report.html">Read the sample report</a><a class="glass" href="https://github.com/M-Mithra/personal-finance-agent">See the code</a></div>
+  <p class="quiet">This is my own project with made-up data, not client work.</p>
+  <details><summary>About this test</summary><p class="quiet">17 kinds of question, each asked about 60 made-up households. I used Claude to help write the questions, the marking code and the fixes, so questions from real users would be a tougher test. This test ran the agent without an AI model, on 28 Dec 2026, and gave the same result when run again on 29 Dec.</p></details></div>
+</section>
+<section class="row" id="lab" data-scene="answers" data-dim="1"><h2>Try the tests</h2><p class="intro">Three of my projects, running in your browser. Change something and see what happens.</p>
+<div class="panel" id="proof"><h3>Can you trust the AI's answer?</h3><p>Ask an AI to add up a bank statement and it can get the total wrong while sounding sure. In my finance agent, <b>code comes first and the AI second</b>. The AI only picks a tool and writes the reply. Python code does the maths, and a gate checks every amount of money in the reply before you see it.</p>
+  <div class="tabs" id="p-asks" role="group" aria-label="Question"></div>
+  <div class="duo"><svg id="p-link" aria-hidden="true"><path/></svg><div class="p-left"><p class="lane-head">The bank statement, August (made up)</p><div id="p-rows"></div>
+    <div id="p-src" role="img" aria-label="The agent's own Python code, with the lines of the current step lit up"></div></div>
+  <div class="p-right"><ol id="p-steps"><li><b>1. The AI picks a tool</b><code id="p-tool"></code></li><li><b id="p-code"></b><span id="p-sum"></span></li><li><b>3. The AI writes a reply</b><q id="p-draft"></q></li><li><b>4. The gate compares the two amounts</b><svg id="p-gate" viewBox="0 0 560 128" role="img" aria-label="The code's amount and the AI's amount on one line"></svg></li></ol>
+  <p class="verdict" id="p-out" aria-live="polite"></p>
+  <div class="controls"><button class="white" id="p-go">Run the agent</button><div><label for="p-amt">Change the amount the AI writes<b id="p-amt-v"></b></label><input id="p-amt" type="range" min="0" max="40" step="1" value="20"></div><button class="glass" id="p-own"></button></div></div></div>
+  <p class="quiet" id="p-stat"></p>
+  <p class="quiet">These are recordings of real runs. The AI is Qwen3 1.7B, a small model running on my laptop. The agent can use Gemini too. I wrote the agent loop myself in Python, and the code shown is the agent's own, with its real line numbers.</p>
+</div>
+<div class="panel"><h3>Detect the anomaly</h3><p>Five data streams, and one is abnormal. It's hard to tell by eye. The test compares each stream with the other four after every sample, and stops as soon as it has enough evidence.</p>
+  <div class="tabs" id="a-sets" role="group" aria-label="Data"></div><p id="a-hint" class="quiet"></p>
+  <div class="duo"><div><div class="lane-head"><span></span><span>Live samples</span><span id="a-mean"></span></div><div id="a-lanes"></div></div>
+  <div><p class="lane-head">Evidence for each stream (n × MMD²)</p><svg id="a-chart" viewBox="0 0 560 330" role="img" aria-label="Evidence for each stream against the threshold"></svg></div></div>
+  <p class="verdict" id="a-out" aria-live="polite"></p>
+  <div class="controls"><button class="white" id="a-go">Run the test</button><div><label for="a-lv"><span id="a-lv-t"></span><b id="a-lv-v"></b></label><input id="a-lv" type="range"></div><div><label for="a-c">Threshold C (higher is slower but surer)<b id="a-c-v"></b></label><input id="a-c" type="range" min="0.25" max="2" step="0.25"></div></div>
+  <p class="quiet" id="a-stat"></p>
+  <p class="quiet">The stopping rule is from my internship and master's thesis. The ECG and image versions are new demos of it, not thesis results or medical tools. Data: <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>, record 209, with beats labelled by cardiologists, and MNIST digits.</p>
+</div>
+<div class="panel"><h3>Same source or not?</h3><p>Do the blue and red points come from the same place? A kernel two-sample test answers that without assuming what the data looks like.</p>
+  <div class="duo"><svg id="plot" viewBox="0 0 560 190" role="img" aria-label="Two groups of points"></svg><svg id="hist" viewBox="0 0 560 150" role="img" aria-label="Gaps from 300 shuffles, with the threshold and the real gap marked"></svg></div>
+  <ul class="key"><li><b>Real gap:</b> how different the two groups are.</li><li><b>Grey bars:</b> the gaps luck makes when the colours are shuffled 300 times.</li><li><b>Threshold:</b> luck goes past this only 5% of the time.</li></ul>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="controls"><button class="glass" id="m-new">New points</button><div><label for="shift">How far apart the groups are <b id="shift-v"></b></label><input id="shift" type="range" min="0" max="2" step="0.1" value="0.4"></div><div><label for="m-n">Points in each group <b id="m-n-v"></b></label><input id="m-n" type="range" min="10" max="80" step="10" value="40"></div></div>
+  <p class="quiet">This is the subject of my B.Tech thesis. Try a small difference, then add points: more data lets the test see it.</p>
+</div></section>
+<div class="pass" data-scene="road" aria-hidden="true"></div>
+<section class="row" id="journey" data-scene="road" data-dim=".7"><div id="j-box"><h2>My journey</h2><div class="me"><img src="photo.webp" width="920" height="1012" loading="lazy" alt="Portrait of M. A. Rama Murthy"><div><div class="tabs" id="tabs" role="group" aria-label="Period"></div><div id="j-view"><div id="r-journey"></div></div></div></div></div></section>
+<div class="pass" data-scene="tools" aria-hidden="true"></div>
+<section class="row" id="skills" data-scene="tools" data-dim=".9"><div id="c-box"><div class="shelf-head"><h2>Skills</h2><div class="arrows"><button class="glass" id="c-prev" aria-label="Earlier covers">&#8249;</button><button class="glass" id="c-next" aria-label="More covers">&#8250;</button></div></div><p class="intro" id="c-hint">Scroll to go through my skills. Point at a cover to stop on it.</p>
+  <div class="shelf" id="c-view"><ul id="covers"></ul></div></div></section>
+<div class="pass" data-scene="agent" aria-hidden="true"></div>
+<section class="row" id="services" data-scene="agent" data-dim="1"><h2>What I can do for you</h2><div class="offers">
+  <div class="panel"><h3>Build your agent</h3><ul>
+    <li><b>Design it.</b> We agree the job, the limits, and when it must stop and ask a person.</li>
+    <li><b>Build the loop and the tools.</b> The AI decides what to do next. Code does anything that must be exact, and it has the last word on numbers.</li>
+    <li><b>Prove it works.</b> You get the code, and tests to run again after every change.</li></ul></div>
+  <div class="panel"><h3>Test the agent you have</h3><ul>
+    <li><b>Find the failures.</b> I run it on realistic and awkward tasks, and record exactly where it goes wrong.</li>
+    <li><b>Build the tests.</b> You get test cases and scoring rubrics that your team can run again.</li>
+    <li><b>Make it better.</b> A short report groups the failures by cause and says which ones to fix first.</li></ul></div>
+  <div class="panel pilot" id="pilot"><h3>Not sure yet? Start with a one-week paid pilot</h3><p>One agent, or one feature of it. A fixed price, agreed before we start.</p><ul>
+    <li><b>You give me.</b> Access to a test version, and an hour with someone who knows the product.</li>
+    <li><b>You get.</b> Tests you can run again, a short report on what fails and why, and fixes for the most important causes.</li>
+    <li><b>After that.</b> Stop there, or I build the next part.</li></ul>
+    <div class="buttons"><a class="white" href="#contact">Ask about a pilot</a></div></div>
+</div></section></div>
+</main>
+<footer id="contact" data-scene="gate"><div class="stay">
+  <p class="hint" id="hint" aria-hidden="true">Draw a circle here</p>
+  <p class="end" id="end">Let's build your agent.</p>
+  <p class="tag" id="end-tag">Start a new one, or make the one you have better.</p>
+  <p class="links" id="links"></p>
+  <p class="quiet" id="mail"></p>
+  <button class="quiet-btn" id="portal">Open the portal</button>
+  <button class="quiet-btn" id="again">Replay the opening</button>
+</div></footer>
+</div>
+<dialog id="detail" aria-labelledby="d-name"><div id="d-body"></div></dialog>
+<noscript><p style="padding:24px">This page needs JavaScript. My work is at <a href="https://github.com/M-Mithra">GitHub</a>.</p></noscript>
+<script src="content.js"></script><script src="v2/scene.js"></script><script src="play.js"></script><script src="v2/app.js"></script><script src="covers.js"></script><script src="beats.js"></script><script src="anomaly.js"></script><script src="lab.js"></script><script src="proof-data.js"></script><script src="proof.js"></script><script src="case-art.js"></script><script src="case.js"></script>
+</body>
+</html>
